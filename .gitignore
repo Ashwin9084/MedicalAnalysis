@@ -1,0 +1,28 @@
+# This repo is shared with the student. Git tracks ONLY:
+#   - README.md, requirements.txt, .gitignore
+#   - lectures/lecture_XX/*.ipynb    (the lecture notebooks she gets)
+#   - assignments/                   (her assignments)
+# Everything else (tutor notebooks, teacher.py, student.py, snippets.py, notes.md, utils/, data/,
+# outputs/, .venv/, .vscode/, .vsls.json, test files) stays on each person's computer.
+
+# 1. Ignore everything at the top level...
+/*
+
+# 2. ...except these
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/assignments/
+
+# 3. Inside lectures/, only the lecture notebooks
+!/lectures/
+/lectures/*/*
+!/lectures/*/*.ipynb
+
+# Never commit these, wherever they are
+**/tutor_*.ipynb
+**/.ipynb_checkpoints/
+*.npz
+*.pth
+*.pt
+.env
