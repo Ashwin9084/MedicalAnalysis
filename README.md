@@ -45,11 +45,7 @@ MedicalAnalysis/
 │
 ├── assignments/                      ◆ in git: homework
 │
-├── utils/                              shared helpers, importable from any lecture folder
-│   ├── data_loader.py                  load_images, ChestXrayDataset, make_loaders
-│   ├── preprocessing.py                simulated drift: darker, low_contrast, noisy, flipped, patient_mix
-│   ├── metrics.py                      mean_auroc, ecdf, ks_statistic, chi2_statistic
-│   └── plotting.py                     show_grid, plot_distributions, plot_ecdfs
+├── utils/                              (from lecture 7) shared Python modules
 │
 ├── data/
 │   ├── source/                         training-distribution data (chestmnist.npz)
@@ -79,7 +75,7 @@ flowchart LR
     end
     subgraph LS["Live Share only (seen during a lecture, never committed)"]
         T["teacher.py / student.py / snippets.py"]
-        U["utils/"]
+        U["utils/ (from lecture 7)"]
         O["outputs/"]
     end
     subgraph LOCAL["Never leaves the computer"]
@@ -97,12 +93,8 @@ The rules live in two files:
 | `.gitignore` | what git commits | Whitelist: only `lectures/*/*.ipynb`, `assignments/`, `README.md`, `requirements.txt`, `.gitignore` |
 | `.vsls.json` | what Live Share guests can open | `data/`, `*.npz`, `*.pt`, `*.pth`, `.env`, `.venv/` and `tutor_*.ipynb` are excluded |
 
-Imports from `utils` work from anywhere in the repo, because each notebook walks up from its own folder to the
-folder that contains `requirements.txt`:
-
-```python
-from utils.metrics import ks_statistic       # works in lectures/lecture_07/, assignments/, ...
-```
+From lecture 7 on, code that is reused across lectures moves out of the notebooks into `utils/`, a Python
+package that can be imported from any lecture folder.
 
 ---
 
