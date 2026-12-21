@@ -2,6 +2,7 @@
 #   - README.md, requirements.txt, .gitignore
 #   - lectures/lecture_XX/*.ipynb    (the lecture notebooks she gets)
 #   - assignments/                   (her assignments)
+#   - utils/, train.py               (shared modules and the training script, from lecture 7)
 # Everything else (tutor notebooks, teacher.py, student.py, snippets.py, notes.md, utils/, data/,
 # outputs/, .venv/, .vscode/, .vsls.json, test files) stays on each person's computer.
 
@@ -13,6 +14,8 @@
 !/README.md
 !/requirements.txt
 !/assignments/
+!/utils/
+!/train.py
 
 # 3. Inside lectures/, only the lecture notebooks
 !/lectures/
@@ -22,6 +25,8 @@
 # Never commit these, wherever they are
 **/tutor_*.ipynb
 **/.ipynb_checkpoints/
+**/__pycache__/
+**/*_test.ipynb
 *.npz
 *.pth
 *.pt
