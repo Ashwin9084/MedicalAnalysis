@@ -30,6 +30,19 @@ def predict_probs(model, loader, device):
             labels.append(b["label"])
     return torch.cat(probs).numpy(), torch.cat(labels).numpy()
 
+def predict(model, images, device, batch_size=1024):
+    """Sigmoid probabilities for a stack of uint8 images (N, H, W), shape (N, 14). No labels needed.
+
+    The drift lecture's helper: in deployment there is no DataLoader of labelled data, just new images.
+    """
+    model.eval()
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(images), batch_size):
+            x = torch.tensor(images[i:i + batch_size], dtype=torch.float32).unsqueeze(1).to(device) / 255.0
+            out.append(torch.sigmoid(model(x)).float().cpu())
+    return torch.cat(out).numpy()
+
 def evaluate(model, loader, device):
     """Per-finding AUROC (numpy array of 14) and their mean."""
     probs, labels = predict_probs(model, loader, device)

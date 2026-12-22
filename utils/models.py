@@ -72,6 +72,7 @@ def load_checkpoint(path, device="cpu"):
     """Rebuild a model saved by save_checkpoint, in eval mode. Returns (model, checkpoint dict)."""
     ckpt = torch.load(path, map_location=device)
     model = build_model(ckpt["model"])
+    
     model.load_state_dict(ckpt["state_dict"])
     return model.to(device).eval(), ckpt
 

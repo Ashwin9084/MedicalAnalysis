@@ -2,7 +2,7 @@
 #   - README.md, requirements.txt, .gitignore
 #   - lectures/lecture_XX/*.ipynb    (the lecture notebooks she gets)
 #   - assignments/                   (her assignments)
-#   - utils/, train.py               (shared modules and the training script, from lecture 7)
+#   - utils/, train.py, monitor.py   (shared modules, training and drift-monitor scripts, from lecture 7)
 # Everything else (tutor notebooks, teacher.py, student.py, snippets.py, notes.md, utils/, data/,
 # outputs/, .venv/, .vscode/, .vsls.json, test files) stays on each person's computer.
 
@@ -16,6 +16,7 @@
 !/assignments/
 !/utils/
 !/train.py
+!/monitor.py
 
 # 3. Inside lectures/, only the lecture notebooks
 !/lectures/
